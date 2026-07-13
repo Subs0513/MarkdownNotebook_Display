@@ -2,13 +2,7 @@
 
 MarkdownNotebook 是一个使用 ArkTS 与 ArkUI 开发的 HarmonyOS 本地 Markdown 笔记应用。
 
-当前版本：`0.14.5`（第十四次迭代收尾版）。
-
-![展示图一](软件截图/展示图一.png)
-
-![展示图](软件截图/展示图.png)
-
-![展示图二](软件截图/展示图二.png)
+当前版本：`1.0.1`（公式与预览体验修正版）。
 
 ## 主要功能
 
@@ -25,11 +19,22 @@ MarkdownNotebook 是一个使用 ArkTS 与 ArkUI 开发的 HarmonyOS 本地 Mark
 - Markdown 源码编辑、自动保存和只读预览；对照模式下左侧源码可编辑，右侧预览会同步刷新。
 - 编辑页支持目录分栏，手机窄屏下目录以底部抽屉展示，标签、工具栏和编辑区边距会自动压缩。
 - 编辑页右上角菜单提供“视窗”分组，可在手机端切换源码模式和预览模式；平板横屏支持源码、预览和对照视图。
-- 标题、加粗、斜体、高亮、删除线、代码、引用、列表、待办、表格、LaTeX 公式、链接和分隔线等常用语法；旧笔记图片预览保留，图片插入入口后续完善。
+- 标题、加粗、斜体、高亮、删除线、代码、引用、列表、待办、表格、LaTeX 公式、链接和分隔线等常用语法；表格单元格也支持行内公式。
+- 公式使用随安装包提供的离线 MathJax 4 生成 SVG，支持矩阵、分段函数和多行对齐等常用 TeX 数学环境，不依赖 CDN。
 - 多标签编辑、长按标签重命名、撤回与重做。
 - 单篇 `.md` / `.markdown` / `.txt` 外部导入、导出、系统分享、系统打印和 Markdown 文件关联。
 - 笔记库快照导出/恢复核心逻辑，包含文件夹层级、笔记内容和冲突合并策略。
-- 设置中心、华为托管隐私声明、个人信息清单和服务协议。
+- 设置中心、华为托管隐私声明、个人信息清单、开源许可和服务协议。
+
+## 功能展示图
+![展示图1](展示图\展示图1.png)
+
+![展示图2](展示图\展示图2.png)
+
+![展示图3](展示图\展示图3.png)
+
+![展示图4](展示图\展示图4.png)
+
 
 ## 常用快捷键
 
@@ -65,9 +70,9 @@ https://agreement-drcn.hispace.dbankcloud.cn/index.html?lang=zh&agreementId=1978
 
 ## 开发状态
 
-`0.14.5` 已完成第十四次迭代收尾。本次迭代重点参考官方样例完善侧栏按钮、批量管理、深色模式、手机端目录交互、系统栏安全区、手机端主页体验、文件关联和横竖屏适配。
+`1.0.1` 是应用上线后的首个维护版本。本版固定主页三个快捷操作卡片，修复侧栏按钮图标映射和底部笔记操作菜单裁切；设置页在手机使用无底部露色的全屏布局、在平板使用限高弹窗；完整预览中的表格单元格使用与正文、对照模式相同的 MathJax 行内公式渲染。
 
-当前第十四次迭代已经接入官方侧栏圆形展开/收起图标，补齐深色模式侧栏图标资源，编辑页目录按钮与主页侧栏按钮保持一致；手机端目录改为底部抽屉，并修复目录项居中显示问题；进一步提高浅色/深色模式文字和图标对比度，修正文件关联开关深色模式颜色，为首页/编辑页切换接入系统层级动画，完成主页沉浸式系统栏与编辑页顶部安全区同步，并补齐手机端主页侧栏最小宽度、遮罩点击收起、操作按钮长按气泡、搜索栏可读性、预览代码块折行、对照模式同步编辑和手机横屏自动旋转。
+第十四次迭代已完成官方侧栏、批量管理、主题对比度、文件关联、预览代码块和横竖屏适配。0.15.0 在此基础上让手机全屏设置页复用主页系统安全区数据；文件夹创建、创建子文件夹和重命名弹层改为整屏居中卡片，并显示在保持展开的侧栏上方。
 
 版本号规则采用 `a.b.c`：
 
@@ -75,7 +80,7 @@ https://agreement-drcn.hispace.dbankcloud.cn/index.html?lang=zh&agreementId=1978
 - `b` 为迭代次数。
 - `c` 为本次迭代内的更新次数。
 
-后续进入 0.15.x 迭代，重点推进完整 LaTeX 公式插入与渲染、Markdown 预览能力和设备回归矩阵。
+后续继续完善超长公式处理、缓存清理、打印公式一致性和多设备回归矩阵；MathLive 可视化公式编辑器仍作为后续增强项。
 
 详细资料：
 
@@ -87,12 +92,12 @@ https://agreement-drcn.hispace.dbankcloud.cn/index.html?lang=zh&agreementId=1978
 
 ## 构建验收
 
-0.14.5 已完成第十四次迭代收尾：
+1.0.1 已完成主页、弹层和表格公式修复的构建验收：
 
 ```text
-Version metadata: 0.14.5
-Iteration: 14
-Iteration focus: Official visual sample alignment and mobile interaction fixes
+Version metadata: 1.0.1
+Iteration: 15
+Iteration focus: Safe-area propagation and full-screen overlay positioning
 Light theme tokens: Added
 Dark theme tokens: Added
 Home content theme resource adoption: Connected
@@ -174,10 +179,44 @@ Split mode live editing: Connected
 Tablet source bottom immersive padding: Updated
 Phone landscape profile: Connected
 Ability auto rotation: Connected
-DevEco assembleApp: Passed for 0.14.5
+Batch action disabled contrast: Fixed
+Settings full-page transition duration: Extended
+Settings overlay fade transition: Connected
+Ability auto rotation restricted: Connected
+DevEco assembleApp: Passed for 0.14.6
+Settings safe top inset reuse: Connected
+Folder dialog full-screen centering: Connected
+Folder dialog above expanded sidebar: Connected
+DevEco assembleHap: Passed for 0.15.0
+Home immersive-light material experiment: Connected
+Home action press light response: Connected
+Settings immersive-light material experiment: Connected
+Light/dark immersive-light tokens: Added
+Editor immersive-light changes: Intentionally deferred
+DevEco assembleHap: Passed for 0.15.1
+Editor immersive-light chrome: Connected
+Editor toolbar press response: Connected
+Editor outline responsive sheet: Connected
+Tablet editor outline alignment: Fixed
+Home search immersive-light focus state: Connected
+Settings transition duration UX check: Fixed
+DevEco assembleHap: Passed for 0.15.2
+Version metadata: 1.0.1
+Documentation consolidation: Completed
+Home action area fixed outside note scroller: Connected
+Bottom note action menu viewport avoidance: Connected
+Settings bounded responsive height: Connected
+Open-source attribution page: Added
+Table-cell inline MathJax rendering: Connected
+DevEco assembleHap: Passed for 1.0.1
 ```
 
-0.14.5 已完成本地 DevEco `assembleApp` 构建验收。真机侧栏动画、自动旋转、文件关联选择器和深色模式视觉仍建议作为发布前设备抽检项。
+1.0.1 已完成本地 DevEco `assembleHap` 构建验收。主页固定操作区、底部菜单避让、设置弹窗高度和表格内公式仍建议在手机与平板、横竖屏及深浅主题下做发布前真机抽检。
+
+## 开源组件
+
+- MathJax 4.0.0：Copyright © The MathJax Consortium，依据 Apache License 2.0 使用。
+- MathJax 在应用内离线运行，运行时资源与许可证全文位于 `entry/src/main/resources/rawfile/mathjax/`。
 
 ## 已知限制
 
